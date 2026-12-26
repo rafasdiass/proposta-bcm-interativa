@@ -84,6 +84,18 @@ export default defineConfig(({ mode }) => {
       headers: {
         'Cache-Control': 'no-store',
       },
+      watch: {
+        // Ignore files that agents write frequently to prevent watcher overload
+        ignored: [
+          '**/*.md',
+          '**/*.pdf',
+          '**/*.pptx',
+          '**/docs/**',
+          '**/scripts/**',
+          '**/node_modules/**',
+          '**/.git/**',
+        ],
+      },
     },
     // Optimize dependencies
     optimizeDeps: {
